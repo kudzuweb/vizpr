@@ -522,3 +522,27 @@ belong with the Settings work rather than the hotkey PR:
   project's SPM resolve or app build, and not runtime network egress.
 - Keychain needed Apple's **WWDR G3 intermediate** certificate imported before the
   free Apple Development identity validated for code signing.
+
+## Text animation engine (PR 16, not yet wired)
+
+Standalone files in `Vizpr/Overlay/` (`TextAnimation`, `WordArrivalTracker`,
+`TranscriptRuns`, `TextAnimationRenderer`, `AnimatedTranscriptText`); nothing
+in the overlay uses them yet.
+
+- **WYSIWYG guarantee:** animation changes how glyphs are drawn, never which
+  characters exist. Runs are rebuilt from `snapshot.displayed` on every body
+  evaluation and concatenate to it exactly (a token straddling the settled
+  boundary splits into two runs). The tracker supplies timing only, so a stale
+  tracker can mistime a word but never change the text. Reduce Motion and the
+  `instant` kind render the plain `Text(settled) + Text(mutable)` unchanged.
+- **No-flicker rule:** a word animates once, when its position first appears.
+  Tokens below the previous token count keep their arrival time even when their
+  text changes, so the ~600 ms draft rewrites swap in place without
+  re-animating. Only new positions get `now + k * stagger`. Empty text, or a
+  first word unrelated to the previous one, starts a new session.
+- **Layout:** effects are transforms, opacity and filters on a copy of the
+  graphics context. `TextRenderer.displayPadding` must stay zero: a nonzero
+  value changed line wrapping in `ImageRenderer`.
+- **Settle fade** can only change opacity, not color (a run's foreground style
+  is fixed in its `Text`): the settled-color run ramps from the mutable opacity
+  to full over 0.3 s.
