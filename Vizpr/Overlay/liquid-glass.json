@@ -50,6 +50,7 @@
       "frost" : 0
     },
     "glass" : {
+      "rim" : 0.45,
       "variant" : "clear"
     },
     "light" : {

@@ -1247,9 +1247,18 @@ refraction or thickness, so the variant is the only glass knob a look can have.
   renders as before. `LookStyle.clamped()` rebuilds the style field by field, so
   it carries `glass` explicitly, and a test pins that `clear` survives it. The
   Surface section of the Appearance pane has a Glass picker for glass looks.
+- **The rim.** `LookStyle.glass.rim` (`GlassStyle`, 0...1, default 0) draws the
+  thin specular edge native glass has: a 1.2 pt white stroke inside the pane
+  shape, a diagonal gradient from the top left (opacity `rim`) through the
+  middle (`rim * 0.15`) to the bottom right (`rim * 0.6`), over the glass and
+  frost. 0 draws nothing, so every existing look renders as before, and a file
+  with no `rim` key loads as 0 through the merge template. It draws on the
+  macOS 26 glass and on the older fallback, and on the glass surface only.
+  `GlassStyle.clamped()` bounds it and `LookStyle.clamped()` calls it. The
+  Surface section has a "Rim light" slider for glass looks.
 - **The built-in.** Liquid Glass (id `6B1E5A4C-0D2F-4C8E-9A57-3F1B7D20A003`)
   follows Glass and Slab in the list and the menu cycle. Surface glass, variant
-  clear, no frost, no tint, a black backdrop at 0.10 with no feather (the
+  clear, rim 0.45, no frost, no tint, a black backdrop at 0.10 with no feather (the
   dimming layer the docs pair with `.clear`, kept inside the pane), and text base
   `F2EEF8` because system label colors turn black in light mode. Tuned by eye on
   2026-12-05 against the system's own glass: the first proposal (tint 0.06,

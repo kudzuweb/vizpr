@@ -62,7 +62,8 @@ struct OverlayLook: Codable, Equatable, Sendable, Identifiable {
         return style
     }
 
-    /// The system's clear glass with nothing drawn over it, untinted, over a
+    /// The system's clear glass with a thin specular rim (0.45) drawn on its
+    /// edge, untinted, over a
     /// light 0.10 dim inside the pane that keeps text legible on white and adds
     /// no halo outside it. Tuned by eye on 2026-12-05 against the system's own
     /// glass. Text carries its own color because system label colors turn
@@ -77,7 +78,7 @@ struct OverlayLook: Codable, Equatable, Sendable, Identifiable {
 
     private static var liquidGlassStyle: LookStyle {
         var style = LookStyle.neutral
-        style.glass = GlassStyle(variant: .clear)
+        style.glass = GlassStyle(variant: .clear, rim: 0.45)
         style.backdrop = BackdropStyle(enabled: true, colorHex: "000000", strength: 0.10, feather: 0)
         return style
     }

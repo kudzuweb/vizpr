@@ -25,7 +25,7 @@ struct LookStyle: Codable, Equatable, Sendable {
 
     func clamped() -> LookStyle {
         LookStyle(
-            glass: glass,
+            glass: glass.clamped(),
             fill: fill.clamped(),
             backdrop: backdrop.clamped(),
             light: light.clamped(),
@@ -47,6 +47,14 @@ struct GlassStyle: Codable, Equatable, Sendable {
     enum Variant: String, Codable, Sendable, CaseIterable { case regular, clear }
 
     var variant = Variant.regular
+    /// Strength of the specular rim, 0...1: a 1 pt light line around the edge,
+    /// brightest at the top left, faint through the middle, medium at the
+    /// bottom right. 0 draws none.
+    var rim = 0.0
+
+    func clamped() -> GlassStyle {
+        GlassStyle(variant: variant, rim: rim.clamped(to: 0...1))
+    }
 }
 
 /// How much the surface covers what is behind it. Glass: 0 is the system

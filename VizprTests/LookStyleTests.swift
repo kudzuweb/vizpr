@@ -24,6 +24,19 @@ struct LookStyleTests {
         #expect(OverlayLook.liquidGlass.clamped() == OverlayLook.liquidGlass)
     }
 
+    @Test("The glass rim survives clamping and is clamped to 0...1")
+    func rimClamping() {
+        var style = LookStyle.neutral
+        style.glass.rim = 0.45
+        #expect(style.clamped().glass.rim == 0.45)
+        style.glass.rim = 3
+        #expect(style.clamped().glass.rim == 1)
+        style.glass.rim = -2
+        #expect(style.clamped().glass.rim == 0)
+        #expect(LookStyle.neutral.glass.rim == 0)
+        #expect(OverlayLook.liquidGlass.clamped().style.glass.rim == 0.45)
+    }
+
     @Test("A saved look without a style key loads with the neutral style")
     func missingStyleKeyLoadsNeutral() throws {
         let folder = try LookFixtures.folder()
