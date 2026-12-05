@@ -1258,13 +1258,16 @@ refraction or thickness, so the variant is the only glass knob a look can have.
   Surface section has a "Rim light" slider for glass looks.
 - **The built-in.** Liquid Glass (id `6B1E5A4C-0D2F-4C8E-9A57-3F1B7D20A003`)
   follows Glass and Slab in the list and the menu cycle. Surface glass, variant
-  clear, rim 0.45, no frost, no tint, a black backdrop at 0.10 with no feather (the
-  dimming layer the docs pair with `.clear`, kept inside the pane), and text base
-  `F2EEF8` because system label colors turn black in light mode. Tuned by eye on
-  2026-12-05 against the system's own glass: the first proposal (tint 0.06,
-  backdrop 0.30 with an 18 pt feather) read dark and muddy beside it, with a
-  dark halo outside the pane, while bare clear glass matched it; the 0.10 dim
-  keeps white text legible over a white background. A custom look file that
+  clear, rim 0.45, no frost, no tint, a black backdrop at 0.25 with no feather (the
+  dimming layer the docs pair with `.clear`, kept inside the pane), medium text
+  weight, and text base `F2EEF8` because system label colors turn black in light
+  mode. Tuned by eye on 2026-12-05 against the system's own glass: the first
+  proposal (tint 0.06, backdrop 0.30 with an 18 pt feather) read dark and muddy
+  beside it, with a dark halo outside the pane, while bare clear glass matched
+  it. At a 0.10 dim with regular weight, text edges read soft next to terminal
+  text: light text on the lighter glass has too little contrast. Moving the text
+  to its own window above the glass did not sharpen it, so the glass does not
+  alter the text; the 0.25 dim and medium weight restore the contrast. A custom look file that
   reuses the id is skipped by the built-in shadow rule. Inviz follows the look
   through `PaneSurface` with no change.
 - **Reduce Transparency.** `GlassSurface` reads
