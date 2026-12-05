@@ -24,8 +24,8 @@
     "backdrop" : {
       "colorHex" : "000000",
       "enabled" : true,
-      "feather" : 18,
-      "strength" : 0.3
+      "feather" : 0,
+      "strength" : 0.1
     },
     "border" : {
       "colorHex" : "FFFFFF",
@@ -82,6 +82,6 @@
   "surface" : "glass",
   "textBaseHex" : "F2EEF8",
   "tintHex" : "A16FDF",
-  "tintStrength" : 0.06,
+  "tintStrength" : 0,
   "wordAppearance" : "instant"
 }

@@ -62,14 +62,15 @@ struct OverlayLook: Codable, Equatable, Sendable, Identifiable {
         return style
     }
 
-    /// The system's clear glass over a dimming backdrop, with no frost over it.
-    /// The values are a starting point to tune by eye. Text carries its own
-    /// color because system label colors turn black in light mode over the
-    /// darkened pane.
+    /// The system's clear glass with nothing drawn over it, untinted, over a
+    /// light 0.10 dim inside the pane that keeps text legible on white and adds
+    /// no halo outside it. Tuned by eye on 2026-12-05 against the system's own
+    /// glass. Text carries its own color because system label colors turn
+    /// black in light mode.
     static let liquidGlass = OverlayLook(
         id: UUID(uuidString: "6B1E5A4C-0D2F-4C8E-9A57-3F1B7D20A003")!,
         name: "Liquid Glass",
-        tintStrength: 0.06,
+        tintStrength: 0,
         textBaseHex: "F2EEF8",
         style: liquidGlassStyle
     )
@@ -77,7 +78,7 @@ struct OverlayLook: Codable, Equatable, Sendable, Identifiable {
     private static var liquidGlassStyle: LookStyle {
         var style = LookStyle.neutral
         style.glass = GlassStyle(variant: .clear)
-        style.backdrop = BackdropStyle(enabled: true, colorHex: "000000", strength: 0.30, feather: 18)
+        style.backdrop = BackdropStyle(enabled: true, colorHex: "000000", strength: 0.10, feather: 0)
         return style
     }
 

@@ -1249,10 +1249,13 @@ refraction or thickness, so the variant is the only glass knob a look can have.
   Surface section of the Appearance pane has a Glass picker for glass looks.
 - **The built-in.** Liquid Glass (id `6B1E5A4C-0D2F-4C8E-9A57-3F1B7D20A003`)
   follows Glass and Slab in the list and the menu cycle. Surface glass, variant
-  clear, no frost, tint strength 0.06, a black backdrop at 0.30 with an 18 pt
-  feather (the dimming layer the docs pair with `.clear`), and text base
-  `F2EEF8` because system label colors turn black in light mode over a darkened
-  pane. These values are a first proposal to tune by eye. A custom look file that
+  clear, no frost, no tint, a black backdrop at 0.10 with no feather (the
+  dimming layer the docs pair with `.clear`, kept inside the pane), and text base
+  `F2EEF8` because system label colors turn black in light mode. Tuned by eye on
+  2026-12-05 against the system's own glass: the first proposal (tint 0.06,
+  backdrop 0.30 with an 18 pt feather) read dark and muddy beside it, with a
+  dark halo outside the pane, while bare clear glass matched it; the 0.10 dim
+  keeps white text legible over a white background. A custom look file that
   reuses the id is skipped by the built-in shadow rule. Inviz follows the look
   through `PaneSurface` with no change.
 - **Reduce Transparency.** `GlassSurface` reads
@@ -1260,8 +1263,10 @@ refraction or thickness, so the variant is the only glass knob a look can have.
   which the system already adapts. An opaque fallback fill was ruled out: with
   the default fill color it puts black system text on a near-black pane in light
   mode. Looks on the regular variant render as before with the setting on or off.
-- **Not verified here.** The appearance cannot be captured from the build shell
-  (no Screen Recording permission); the live check is by eye.
+- **How it was compared.** A standalone panel configured like `PreviewPanel`
+  drew candidate glass panes over a photo, a white field and dark windows, beside
+  a system alert's glass. Making the panel key changed nothing, so the non-key
+  overlay renders the same glass as an active window.
 
 ## Tap safety: give up a refused tap, quit when the bundle disappears (2026-10-27)
 
