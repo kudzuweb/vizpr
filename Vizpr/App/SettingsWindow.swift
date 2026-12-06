@@ -42,6 +42,7 @@ final class SettingsWindowController {
         closeObserver = nil
         window = nil
         NSApp.setActivationPolicy(.accessory)
+        NSApp.hide(nil)
     }
 }
 
