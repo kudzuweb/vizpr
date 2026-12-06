@@ -708,10 +708,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setUpStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
-        // Template image: AppKit tints it automatically for light/dark menu bars.
-        let image = NSImage(systemSymbolName: "mic", accessibilityDescription: "Vizpr")
-        image?.isTemplate = true
-        item.button?.image = image
+        // Template image (the MenuBarIcon asset, mic symbol if it is missing).
+        item.button?.image = MenuBarIcon.image()
 
         statusItem = item
         refreshMenu()

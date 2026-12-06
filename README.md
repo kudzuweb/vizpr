@@ -44,6 +44,9 @@ A look can use any installed font, and any `.ttf`, `.otf` or `.ttc` file you put
 Folder). Those fonts load into Vizpr only and are never installed system-wide;
 Reload Fonts picks up files added while the app is running.
 
+The app icon and menu-bar icon are rendered from the SVGs in `design/icon/` by
+`scripts/render-icons.sh` into `Vizpr/Assets.xcassets`; see `NOTES.md`.
+
 Each look is a JSON file. `Vizpr/Looks/README.md` documents the format and how to
 make a new look.
 

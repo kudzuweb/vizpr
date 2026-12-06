@@ -1454,3 +1454,9 @@ the bundle's `Resources`.
   project's SPM resolve or app build, and not runtime network egress.
 - Keychain needed Apple's **WWDR G3 intermediate** certificate imported before the
   free Apple Development identity validated for code signing.
+
+## App icon and menu-bar icon (2026-12-05)
+
+The master artwork is `design/icon/app-icon.svg` (1024 canvas, rounded square inset by 100, Apple's macOS grid) and `design/icon/menu-bar-icon.svg` (18 pt, black on transparent). `scripts/render-icons.sh` renders the SVG with headless Chrome into the ten PNGs of `Vizpr/Assets.xcassets/AppIcon.appiconset` and copies the menu-bar SVG into `MenuBarIcon.imageset`; rerun it after editing a master and commit the result. `project.yml` sets `ASSETCATALOG_COMPILER_APPICON_NAME` and `CFBundleIconName` to `AppIcon`.
+
+The menu-bar icon is a single vector asset marked as a template image, so AppKit tints it for light and dark menu bars. `MenuBarIcon.image()` (`Vizpr/App/MenuBarIcon.swift`) sets it to 18x18 points and falls back to the `mic` SF Symbol, logging an error, if the asset is missing: a status item with no image cannot be clicked, and the menu would be unreachable.
