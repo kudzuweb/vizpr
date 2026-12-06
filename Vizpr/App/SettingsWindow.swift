@@ -9,6 +9,11 @@ final class SettingsWindowController {
     private var closeObserver: NSObjectProtocol?
 
     func show(settings: SettingsStore, vocabulary: VocabularyModel, models: ModelsModel) {
+        // Show in the Dock and Cmd-Tab while Settings is open, so the window is
+        // easy to find; windowClosed() returns to menu-bar-only.
+        NSApp.setActivationPolicy(.regular)
+        // The standard main menu makes Cmd-C/V/X/A/Z/W/Q work while Settings is frontmost.
+        if NSApp.mainMenu == nil { NSApp.mainMenu = MainMenu.make() }
         if let window {
             window.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
@@ -38,6 +43,8 @@ final class SettingsWindowController {
         closeObserver.map(NotificationCenter.default.removeObserver)
         closeObserver = nil
         window = nil
+        NSApp.setActivationPolicy(.accessory)
+        NSApp.hide(nil)
     }
 }
 
@@ -104,6 +111,9 @@ struct BehaviorPane: View {
 
     var body: some View {
         Form {
+            Section("General") {
+                LaunchAtLoginRow()
+            }
             Section("Hotkeys") {
                 Toggle("Enable dictation hotkey", isOn: bind(store, \.hotkeyEnabled))
                 LabeledContent("Start / stop") {

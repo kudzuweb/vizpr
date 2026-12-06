@@ -1454,3 +1454,21 @@ the bundle's `Resources`.
   project's SPM resolve or app build, and not runtime network egress.
 - Keychain needed Apple's **WWDR G3 intermediate** certificate imported before the
   free Apple Development identity validated for code signing.
+
+## App icon and menu-bar icon (2026-12-05)
+
+The master artwork is `design/icon/app-icon.svg` (1024 canvas, rounded square inset by 100, Apple's macOS grid) and `Vizpr/Assets.xcassets/MenuBarIcon.imageset/menu-bar-icon.svg` (18 pt, black on transparent, used directly as the vector asset). `scripts/render-icons.sh` renders the app-icon SVG with headless Chrome into the ten PNGs of `Vizpr/Assets.xcassets/AppIcon.appiconset`; rerun it after editing the app-icon master and commit the result. `project.yml` sets `ASSETCATALOG_COMPILER_APPICON_NAME` and `CFBundleIconName` to `AppIcon`.
+
+The menu-bar icon is a single vector asset marked as a template image, so AppKit tints it for light and dark menu bars. `MenuBarIcon.image()` (`Vizpr/App/MenuBarIcon.swift`) sets it to 18x18 points and falls back to the `mic` SF Symbol, logging an error, if the asset is missing: a status item with no image cannot be clicked, and the menu would be unreachable.
+
+## Launch at login (2026-12-05)
+
+The Behavior pane's "Launch at login" toggle (`LaunchAtLoginRow`, `Vizpr/App/LaunchAtLoginRow.swift`) wraps `SMAppService.mainApp` through `LoginItem` (`Vizpr/App/LoginItem.swift`). The system's registration is the only state: nothing is stored in `settings.json` or `SettingsStore`, and the toggle re-reads the status when the pane appears, after every change and whenever Vizpr becomes active, so it follows System Settings → General → Login Items. `LoginItemDisplay` turns the status and last error into what the row shows: `.requiresApproval` reads as on with an "Open Login Items Settings" button, and the system's launch-denied error is not shown on top of it. A failed register or unregister reverts the toggle and shows the error under it.
+
+When the status is `.requiresApproval` (the user turned the item off in System Settings, or macOS has not approved it yet), the toggle shows off and a caption offers a button that calls `SMAppService.openSystemSettingsLoginItems()`.
+
+macOS registers the bundle at its current location. A rebuilt Debug app in `build/` may need the toggle flipped off and on again; a copy in `/Applications` is stable. `LoginItemTests` run against a fake `LoginItemService` and never call the real `register()`.
+
+## Dock icon while Settings is open (2026-12-05)
+
+Vizpr still launches menu-bar-only (`LSUIElement: true`, `.accessory` at launch). `SettingsWindowController.show` switches the activation policy to `.regular` before activating, so the app has a Dock icon and a Cmd-Tab entry while the Settings window is open and the window is easy to find. `windowClosed()` switches back to `.accessory` and calls `NSApp.hide(nil)`, so focus returns to the previous app instead of leaving Vizpr frontmost with no window. `show` also installs a standard main menu (`MainMenu.make()`: Vizpr, Edit, Window, all responder-chain actions) the first time, because the app otherwise has none and AppKit routes Cmd-C/V/X/A/Z/W/Q in the Settings text fields through the main menu. There is no unit test for the policy change: it needs a real `NSWindow` and the shared `NSApplication`, and a test would only restate the two calls.
