@@ -361,7 +361,7 @@ slab parameters, font design and size, and a word-appearance field reserved for
 a later PR. This supersedes the PR 11 tint and text-theme settings and the
 six color presets (the PR 11 decisions above still hold for what a look may
 change: the settled:mutable ratio stays locked in
-`VizprSettings.mutableOpacityRatio` and no look can alter it).
+`OverlayLook.mutableOpacityRatio` and no look can alter it).
 
 - Two built-ins, Glass (exactly the old defaults) and Slab (dark, with its own
   text color because system label colors turn black in light mode), are
@@ -1429,6 +1429,22 @@ Live check: dictate a sentence, pause briefly and say a short second one, and
 confirm both land; sit silent until auto-stop and confirm nothing invented
 appears; dictate a sentence, take an audible breath, stay silent to auto-stop,
 and confirm nothing is added.
+
+## The looks engine moved to Vizpr/Looks (2026-10-27)
+
+The looks engine moved out of `Vizpr/Overlay/` into `Vizpr/Looks/` with no
+behavior change: `OverlayLook`, `LookStyle`, `SlabStyle`, `LookFiles`,
+`PaneSurface`, `PaneEffects`, `LightLayer`, `PaneLight.metal`, `SlabSurface`,
+`BackdropLayer` and `Color+Hex`, plus the built-in look files in
+`Vizpr/Looks/BuiltIn/`. Earlier entries above still give the old `Vizpr/Overlay/`
+paths. `VizprSettings.sanitizeHex` and `VizprSettings.mutableOpacityRatio` became
+`OverlayLook.sanitizeHex` and `OverlayLook.mutableOpacityRatio`, so the model and
+drawing code's only inputs from the app are `OverlayLayout.restingSize` and
+`TargetAppMetrics.cornerOverhang`. `LookFiles` also uses `StorageRoot.url`,
+`VizprSettings.maxLooks`, `SettingsMerge.merged` and the Debug dev logger. The
+authoring guide is `Vizpr/Looks/README.md`;
+`project.yml` excludes it from the app bundle, while the three JSON files stay in
+the bundle's `Resources`.
 
 ## Environment prerequisites discovered
 
