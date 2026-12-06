@@ -1468,3 +1468,7 @@ The Behavior pane's "Launch at login" toggle (`LaunchAtLoginRow`, `Vizpr/App/Lau
 When the status is `.requiresApproval` (the user turned the item off in System Settings, or macOS has not approved it yet), the toggle shows off and a caption offers a button that calls `SMAppService.openSystemSettingsLoginItems()`.
 
 macOS registers the bundle at its current location. A rebuilt Debug app in `build/` may need the toggle flipped off and on again; a copy in `/Applications` is stable. `LoginItemTests` run against a fake `LoginItemService` and never call the real `register()`.
+
+## Dock icon while Settings is open (2026-12-05)
+
+Vizpr still launches menu-bar-only (`LSUIElement: true`, `.accessory` at launch). `SettingsWindowController.show` switches the activation policy to `.regular` before activating, so the app has a Dock icon and a Cmd-Tab entry while the Settings window is open and the window is easy to find. `windowClosed()` switches back to `.accessory`. There is no unit test for the policy change: it needs a real `NSWindow` and the shared `NSApplication`, and a test would only restate the two calls.

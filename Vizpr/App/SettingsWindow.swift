@@ -9,6 +9,9 @@ final class SettingsWindowController {
     private var closeObserver: NSObjectProtocol?
 
     func show(settings: SettingsStore, vocabulary: VocabularyModel, models: ModelsModel) {
+        // Show in the Dock and Cmd-Tab while Settings is open, so the window is
+        // easy to find; windowClosed() returns to menu-bar-only.
+        NSApp.setActivationPolicy(.regular)
         if let window {
             window.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
@@ -38,6 +41,7 @@ final class SettingsWindowController {
         closeObserver.map(NotificationCenter.default.removeObserver)
         closeObserver = nil
         window = nil
+        NSApp.setActivationPolicy(.accessory)
     }
 }
 
