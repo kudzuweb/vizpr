@@ -708,7 +708,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setUpStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
-        // Template image (the MenuBarIcon asset, mic symbol if it is missing).
         item.button?.image = MenuBarIcon.image()
 
         statusItem = item

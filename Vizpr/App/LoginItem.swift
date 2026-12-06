@@ -1,6 +1,6 @@
 import ServiceManagement
 
-/// The system calls Launch at login needs, so tests can substitute a fake and
+/// The SMAppService calls that Launch at login needs, so tests can substitute a fake and
 /// never touch the real login items.
 protocol LoginItemService: Sendable {
     var status: SMAppService.Status { get }
