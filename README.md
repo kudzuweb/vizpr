@@ -11,6 +11,7 @@ name); Settings → Behavior → Show the app the text will go to turns that off
 - ASR: Parakeet TDT 0.6B v2 (CoreML / Apple Neural Engine) via FluidAudio
 - Cleanup: local LLM (Qwen3-4B-Instruct-2507) via mlx-swift-lm
 - Menu-bar app, macOS 15+, Swift 6 strict concurrency
+- Starts at login if you turn on Settings → Behavior → Launch at login
 - **No network, ever.** No telemetry, no transcript persistence.
 
 ## Building

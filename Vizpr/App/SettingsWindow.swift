@@ -104,6 +104,9 @@ struct BehaviorPane: View {
 
     var body: some View {
         Form {
+            Section("General") {
+                LaunchAtLoginRow()
+            }
             Section("Hotkeys") {
                 Toggle("Enable dictation hotkey", isOn: bind(store, \.hotkeyEnabled))
                 LabeledContent("Start / stop") {
