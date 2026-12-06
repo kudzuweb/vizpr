@@ -12,6 +12,8 @@ final class SettingsWindowController {
         // Show in the Dock and Cmd-Tab while Settings is open, so the window is
         // easy to find; windowClosed() returns to menu-bar-only.
         NSApp.setActivationPolicy(.regular)
+        // The standard main menu makes Cmd-C/V/X/A/Z/W/Q work while Settings is frontmost.
+        if NSApp.mainMenu == nil { NSApp.mainMenu = MainMenu.make() }
         if let window {
             window.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
