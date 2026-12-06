@@ -71,6 +71,20 @@ private struct GlassSurface: View {
         }
         // Frost covers the material: 0 leaves it as-is, 1 hides what is behind.
         .overlay(shape.fill(Color(hex: frost.colorHex)?.opacity(frost.frost) ?? .clear))
+        .overlay { rimLight(shape) }
+    }
+
+    /// Native glass's thin specular edge: bright at the top left, faint in the
+    /// middle, medium at the bottom right.
+    @ViewBuilder
+    private func rimLight(_ shape: RoundedRectangle) -> some View {
+        let rim = look.style.glass.rim
+        if rim > 0 {
+            shape.strokeBorder(
+                LinearGradient(colors: [.white.opacity(rim), .white.opacity(rim * 0.15), .white.opacity(rim * 0.6)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing),
+                lineWidth: 1.2)
+        }
     }
 }
 

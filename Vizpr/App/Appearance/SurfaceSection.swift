@@ -22,6 +22,8 @@ struct SurfaceSection: View {
                         Text(variant.rawValue.capitalized).tag(variant)
                     }
                 }
+                LookSlider("Rim light", editor.binding(\.style.glass.rim),
+                           range: LookRanges.unit, format: .percent)
                 ColorPicker("Tint", selection: editor.color(\.tintHex), supportsOpacity: false)
                 LookSlider("Tint strength", editor.binding(\.tintStrength),
                            range: OverlayLook.tintStrengthRange, format: .percent)

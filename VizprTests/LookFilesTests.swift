@@ -242,6 +242,20 @@ struct LookFilesTests {
         #expect(report.failures.first?.reason.contains("style.glass.variant") == true)
     }
 
+    @Test("A file without a rim key loads with rim 0, and one with a rim keeps it")
+    func rimDecoding() throws {
+        let folder = try LookFixtures.folder()
+        try LookFixtures.put(
+            #"{"id": "\#(LookFixtures.idA)", "name": "Clear", "style": {"glass": {"variant": "clear"}}}"#,
+            "a-clear.json", in: folder)
+        try LookFixtures.put(
+            #"{"id": "\#(LookFixtures.idB)", "name": "Rim", "style": {"glass": {"rim": 0.3}}}"#,
+            "b-rim.json", in: folder)
+        let report = LookFiles.load(from: folder)
+        #expect(report.looks.map(\.style.glass.rim) == [0, 0.3])
+        #expect(report.looks.map(\.style.glass.variant) == [.clear, .regular])
+    }
+
     @Test("A built-in file placed in the Looks folder is refused, because its id is a built-in's")
     func builtInFileIsNotACustomLook() throws {
         let folder = try LookFixtures.folder()
