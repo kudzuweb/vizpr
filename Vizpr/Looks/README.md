@@ -10,7 +10,7 @@ A look is one JSON file. The app loads every `.json` file in the Looks folder at
 |---|---|---|
 | Glass | `BuiltIn/glass.json` | Every parameter at its default: system glass with a light purple tint at 0.13 strength. The other looks differ from it. |
 | Slab | `BuiltIn/slab.json` | A dark animated nine-color mesh instead of glass, light text, a soft top-edge light, a bevel, fine grain and a drop shadow. |
-| Liquid Glass | `BuiltIn/liquid-glass.json` | The clear glass variant with no frost, a dim backdrop behind it so text stays legible, and light text. |
+| Liquid Glass | `BuiltIn/liquid-glass.json` | The clear glass variant with no frost or tint, a thin specular rim, a 0.25 dim backdrop inside the pane so text keeps crisp edges, and light medium-weight text. |
 
 The built-in files are reference copies to start a new look from. The app draws the built-ins from constants in `OverlayLook.swift` and never reads these files, so editing one changes nothing in the app and fails the test that checks each file against its constant. A custom look cannot reuse a built-in `id`; the app skips such a file.
 
@@ -64,6 +64,7 @@ Colors are six-digit hex strings such as `"A16FDF"`. All ranges are enforced by 
 | Field | Type, range, default | Visible effect |
 |---|---|---|
 | `style.glass.variant` | `regular` or `clear`; default `regular`. | Glass surface only. `regular` is the standard system glass. `clear` is the more transparent system variant, which needs a dim `style.backdrop` behind it to keep text legible. Below macOS 26 the value is ignored. With Reduce Transparency on, `clear` draws as `regular`. |
+| `style.glass.rim` | 0...1; default 0. | Glass surface only. Strength of a thin specular rim on the pane's edge, brightest at the top left, faint in the middle and medium at the bottom right, like native Liquid Glass. 0 draws no rim. The Appearance pane's "Rim light" slider sets it. |
 | `style.fill.frost` | 0 to 1; default 0. | Glass: how much `fill.colorHex` covers the material (0 is bare glass, 1 is opaque). Solid: the fill opacity, with a floor of 0.05. Slab: unused. |
 | `style.fill.colorHex` | Hex; default `1C1828`. | The frost color for glass and the fill color for solid. |
 
