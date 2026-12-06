@@ -1463,7 +1463,7 @@ The menu-bar icon is a single vector asset marked as a template image, so AppKit
 
 ## Launch at login (2026-12-05)
 
-The Behavior pane's "Launch at login" toggle (`LaunchAtLoginRow`, `Vizpr/App/LaunchAtLoginRow.swift`) wraps `SMAppService.mainApp` through `LoginItem` (`Vizpr/App/LoginItem.swift`). The system's registration is the only state: nothing is stored in `settings.json` or `SettingsStore`, and the toggle re-reads the status when the pane appears and after every change, so it cannot disagree with System Settings → General → Login Items. A failed register or unregister reverts the toggle and shows the error under it.
+The Behavior pane's "Launch at login" toggle (`LaunchAtLoginRow`, `Vizpr/App/LaunchAtLoginRow.swift`) wraps `SMAppService.mainApp` through `LoginItem` (`Vizpr/App/LoginItem.swift`). The system's registration is the only state: nothing is stored in `settings.json` or `SettingsStore`, and the toggle re-reads the status when the pane appears, after every change and whenever Vizpr becomes active, so it follows System Settings → General → Login Items. `LoginItemDisplay` turns the status and last error into what the row shows: `.requiresApproval` reads as on with an "Open Login Items Settings" button, and the system's launch-denied error is not shown on top of it. A failed register or unregister reverts the toggle and shows the error under it.
 
 When the status is `.requiresApproval` (the user turned the item off in System Settings, or macOS has not approved it yet), the toggle shows off and a caption offers a button that calls `SMAppService.openSystemSettingsLoginItems()`.
 
