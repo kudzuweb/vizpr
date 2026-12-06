@@ -3,7 +3,7 @@ import SwiftUI
 
 /// One complete overlay appearance (PR 14): surface kind, shape, colors, font
 /// and slab parameters under a name. The user's looks are files in the Looks
-/// folder (see `LookFiles`); the two built-ins are compiled constants that are
+/// folder (see `LookFiles`); the built-ins are compiled constants that are
 /// also shipped as JSON files.
 ///
 /// The settled:mutable text ratio is NOT part of a look. It is the trust
@@ -62,7 +62,29 @@ struct OverlayLook: Codable, Equatable, Sendable, Identifiable {
         return style
     }
 
-    static let builtIns = [glass, slab]
+    /// The system's clear glass with a thin specular rim (0.45) drawn on its
+    /// edge, untinted, over a 0.25 dim inside the pane and no halo outside it,
+    /// with medium-weight text. Tuned by eye on 2026-12-05 against the system's
+    /// own glass; the dim and the weight keep text edges crisp, which light
+    /// text on lighter glass otherwise loses. Text carries its own color
+    /// because system label colors turn black in light mode.
+    static let liquidGlass = OverlayLook(
+        id: UUID(uuidString: "6B1E5A4C-0D2F-4C8E-9A57-3F1B7D20A003")!,
+        name: "Liquid Glass",
+        tintStrength: 0,
+        textBaseHex: "F2EEF8",
+        style: liquidGlassStyle
+    )
+
+    private static var liquidGlassStyle: LookStyle {
+        var style = LookStyle.neutral
+        style.glass = GlassStyle(variant: .clear, rim: 0.45)
+        style.backdrop = BackdropStyle(enabled: true, colorHex: "000000", strength: 0.25, feather: 0)
+        style.text.weight = .medium
+        return style
+    }
+
+    static let builtIns = [glass, slab, liquidGlass]
 
     /// Each saved look is merged over this when loading, so a field added in a
     /// later build takes the value given here for every look saved before it

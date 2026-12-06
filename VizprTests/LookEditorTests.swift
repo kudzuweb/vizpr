@@ -6,6 +6,7 @@ import Testing
 @Suite("Look editor")
 struct LookEditorTests {
     private let styleRanges: [(WritableKeyPath<LookStyle, Double>, ClosedRange<Double>)] = [
+        (\.glass.rim, LookRanges.unit),
         (\.fill.frost, LookRanges.unit),
         (\.backdrop.strength, LookRanges.backdropStrength),
         (\.backdrop.feather, LookRanges.backdropFeather),
