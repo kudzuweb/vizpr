@@ -59,6 +59,34 @@ Because the app requests microphone and Accessibility access (system-wide text
 injection), the most trustworthy path is to **build it yourself** from source as
 above — Xcode signs it with your own local identity and Gatekeeper stays quiet.
 
+### Installing or updating a release build
+
+These steps matter most when the build arrived by AirDrop or a browser download,
+which marks it as quarantined.
+
+1. Quit Vizpr and replace `/Applications/Vizpr.app` with the new build. Make sure
+   no other copy of the app (bundle ID `com.kudzuweb.vizpr`) is left on disk,
+   including in the Trash, so macOS doesn't match permissions to the wrong copy.
+2. Clear the quarantine flag:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Vizpr.app
+   ```
+
+   **Open Anyway** on its own is not enough: macOS then runs the app from a
+   read-only copy, and the speech model fails to load.
+3. If pressing Fn does nothing, reset the permissions and grant them again:
+
+   ```sh
+   tccutil reset Accessibility com.kudzuweb.vizpr
+   tccutil reset Microphone com.kudzuweb.vizpr
+   tccutil reset ListenEvent com.kudzuweb.vizpr
+   ```
+
+   Relaunch Vizpr and grant Accessibility and Microphone when it asks. Input
+   Monitoring (`ListenEvent`) has no prompt, so turn Vizpr on by hand under
+   **System Settings → Privacy & Security → Input Monitoring**.
+
 ## License
 
 vizpr is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md):
